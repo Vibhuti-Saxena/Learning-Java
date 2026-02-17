@@ -1,26 +1,45 @@
 import java.util.Scanner;
 
-class Main{
+public class Main {
 
     public static void main(String[] args) {
 
-        Scanner s = new Scanner(System.in);
-        System.out.println("Hello Koder");
+        Scanner sc = new Scanner(System.in);
 
-        int n;
-        int [] arr = new int[5];
+        try {
 
-        System.out.println("Enter the value of  n");
-        n = s.nextInt();
+            System.out.print("Enter Name: ");
+            String name = sc.nextLine();
 
-        System.out.println("Enter elements in array");
-        for(int i=0;i<5;i++){
-            arr[i] = s.nextInt();
+            System.out.print("Enter Age: ");
+            int age = sc.nextInt();
+
+            System.out.print("Enter Salary: ");
+            float salary = sc.nextFloat();
+
+            // Simple manual checks using throw
+            if (age <= 0) {
+                throw new Exception("Invalid age");
+            }
+
+            if (salary <= 0) {
+                throw new Exception("Invalid salary");
+            }
+
+            // Print only if no exception
+            System.out.println("\n--- Employee Details ---");
+            System.out.println("Name   : " + name);
+            System.out.println("Age    : " + age);
+            System.out.println("Salary : " + salary);
+
+        }
+        catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
         }
 
-        System.out.println("The value of n is: " + n);
-        System.out.println("The first value is: " + arr[0]);
-
-        s.close();
+        finally {
+            System.out.println("\nData inserted successfully");
+            sc.close();
+        }
     }
 }
